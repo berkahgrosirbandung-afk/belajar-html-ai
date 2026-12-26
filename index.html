@@ -7,24 +7,31 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Stok Barang</h1>
+  <div class="container">
+    <h1>Stok Barang</h1>
 
-  <form id="formBarang">
-    <input id="namaBarang" placeholder="Nama barang" required>
-    <input id="kodeBarang" placeholder="Kode barang" required>
-    <input id="stokAwal" type="number" min="0" placeholder="Stok awal" required>
-    <button type="submit">Tambah Barang</button>
-  </form>
+    <div class="card">
+      <h2>Tambah Barang</h2>
+      <form id="formBarang">
+        <input id="namaBarang" placeholder="Nama barang" required>
+        <input id="kodeBarang" placeholder="Kode barang" required>
+        <input id="stokAwal" type="number" min="0" placeholder="Stok awal" required>
+        <button type="submit">Tambah Barang</button>
+      </form>
+    </div>
 
-  <p>Jumlah barang: <span id="totalBarang">0</span></p>
-  <p>Total stok: <span id="totalStok">0</span></p>
-
-  <table>
-    <thead>
-      <tr><th>No</th><th>Nama</th><th>Kode</th><th>Stok</th></tr>
-    </thead>
-    <tbody id="daftarBarang"></tbody>
-  </table>
+    <div class="card">
+      <h2>Daftar Barang</h2>
+      <p>Jumlah barang: <span id="totalBarang">0</span></p>
+      <p>Total stok: <span id="totalStok">0</span></p>
+      <table>
+        <thead>
+          <tr><th>No</th><th>Nama</th><th>Kode</th><th>Stok</th></tr>
+        </thead>
+        <tbody id="daftarBarang"></tbody>
+      </table>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
