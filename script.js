@@ -1,3 +1,4 @@
+const BATAS_STOK = 5;
 const $ = id => document.getElementById(id);
 const rupiah = angka => "Rp" + angka.toLocaleString("id-ID");
 
@@ -51,7 +52,7 @@ function tampilkanBarang() {
       kolom(baris, rupiah(barang.harga || 0));
       kolom(baris, barang.stok);
       const aksi = kolom(baris, "");
-      if (barang.stok <= 5) {
+            if (barang.stok <= BATAS_STOK) { {
         baris.style.background = "#fee2e2";
       }
       tombol(aksi, "Jual", () => {
