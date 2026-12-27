@@ -51,7 +51,7 @@ function tampilkanBarang() {
       kolom(baris, rupiah(barang.harga || 0));
       kolom(baris, barang.stok);
       const aksi = kolom(baris, "");
-      if (barang.stok < 5) {
+      if (barang.stok <= 4) {
         baris.style.background = "#fee2e2";
       }
       tombol(aksi, "Jual", () => {
