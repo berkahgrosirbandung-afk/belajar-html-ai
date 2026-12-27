@@ -34,6 +34,23 @@ function tampilkanBarang() {
         tampilkanBarang();
       }
     });
+        ["Masuk", "Keluar"].forEach(jenis => {
+      const tombol = document.createElement("button");
+      tombol.textContent = jenis;
+      tombol.style.margin = "3px";
+      tombol.addEventListener("click", function() {
+        const jumlah = Number(prompt("Jumlah " + jenis + " untuk " + barang.nama + ":"));
+        if (!Number.isInteger(jumlah) || jumlah <= 0) return;
+        if (jenis === "Keluar" && jumlah > barang.stok) {
+          alert("Stok tidak cukup! Sisa: " + barang.stok);
+          return;
+        }
+        barang.stok += jenis === "Masuk" ? jumlah : -jumlah;
+        simpanData();
+        tampilkanBarang();
+      });
+      kolomAksi.appendChild(tombol);
+    });
     kolomAksi.appendChild(tombolHapus);
     baris.appendChild(kolomAksi);
     daftarBarang.appendChild(baris);
