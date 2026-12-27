@@ -1,4 +1,3 @@
-const BATAS_STOK = 5;
 const $ = id => document.getElementById(id);
 const rupiah = angka => "Rp" + angka.toLocaleString("id-ID");
 
