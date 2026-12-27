@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stok Barang</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    td button { padding: 6px 9px; margin: 2px; font-size: 13px; }
+    .merah { background: #dc2626; }
+    .gulir { overflow-x: auto; }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -15,6 +20,7 @@
       <form id="formBarang">
         <input id="namaBarang" placeholder="Nama barang" required>
         <input id="kodeBarang" placeholder="Kode barang" required>
+        <input id="hargaJual" type="number" min="0" placeholder="Harga jual (Rp)" required>
         <input id="stokAwal" type="number" min="0" placeholder="Stok awal" required>
         <button type="submit">Tambah Barang</button>
       </form>
@@ -22,17 +28,36 @@
 
     <div class="card">
       <h2>Daftar Barang</h2>
+      <input id="cari" type="search" placeholder="Cari nama atau kode">
       <p>Jumlah barang: <span id="totalBarang">0</span></p>
       <p>Total stok: <span id="totalStok">0</span></p>
-      <table>
-        <thead>
-        <tr><th>No</th><th>Nama</th><th>Kode</th><th>Stok</th><th>Aksi</th></tr>
-        </thead>
-        <tbody id="daftarBarang"></tbody>
-      </table>
+      <div class="gulir">
+        <table>
+          <thead>
+            <tr><th>Barang</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="daftarBarang"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Belanja</h2>
+      <table><tbody id="keranjang"></tbody></table>
+      <h2>Total: <span id="totalBelanja">Rp0</span></h2>
+      <input id="uangBayar" type="number" min="0" placeholder="Uang dibayar">
+      <p id="kembalian"></p>
+      <button id="tombolBayar">Selesai Bayar</button>
+    </div>
+
+    <div class="card">
+      <h2>Cadangan Data</h2>
+      <button id="tombolSimpanFile">Simpan cadangan</button>
+      <p>Pulihkan dari file cadangan:</p>
+      <input id="fileCadangan" type="file" accept=".json,application/json">
     </div>
   </div>
 
-  <script src="script.js?=v2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
