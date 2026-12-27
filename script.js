@@ -23,7 +23,19 @@ function tampilkanBarang() {
       kolom.textContent = nilai;
       baris.appendChild(kolom);
     });
-
+    const kolomAksi = document.createElement("td");
+    const tombolHapus = document.createElement("button");
+    tombolHapus.textContent = "Hapus";
+    tombolHapus.style.background = "#dc2626";
+    tombolHapus.addEventListener("click", function() {
+      if (confirm("Hapus " + barang.nama + "?")) {
+        dataBarang.splice(index, 1);
+        simpanData();
+        tampilkanBarang();
+      }
+    });
+    kolomAksi.appendChild(tombolHapus);
+    baris.appendChild(kolomAksi);
     daftarBarang.appendChild(baris);
   });
 
