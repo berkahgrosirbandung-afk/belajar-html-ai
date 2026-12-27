@@ -51,7 +51,9 @@ function tampilkanBarang() {
       kolom(baris, rupiah(barang.harga || 0));
       kolom(baris, barang.stok);
       const aksi = kolom(baris, "");
-
+      if (barang.stok < 5) {
+        baris.style.background = "#fee2e2";
+      }
       tombol(aksi, "Jual", () => {
         if (!barang.harga) return alert("Isi harga dulu lewat tombol Harga.");
         const jumlah = tanyaAngka("Jual berapa " + barang.nama + "?");
